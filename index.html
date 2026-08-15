@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Zenith Tarefas - Um aplicativo moderno, ágil e completo de gerenciamento de tarefas com categorias, subtarefas, níveis de prioridade e temporizador Pomodoro integrado.">
+  <meta name="theme-color" content="#2563eb">
+  <title>Diego App </title>
+  
+  <!-- Fontes Google -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Folha de Estilos -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="light">
+  <div id="app" class="app-container">
+    
+    <!-- Barra Lateral de Navegação -->
+    <aside id="sidebar" class="sidebar" aria-label="Navegação Principal">
+      <div class="sidebar-header">
+        <div class="brand-logo">
+          <div class="logo-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+              <circle cx="12" cy="12" r="4"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">Diego</span>
+            <span class="brand-badge">Tarefas</span>
+          </div>
+        </div>
+        <button id="closeSidebarBtn" class="icon-btn mobile-only" aria-label="Fechar Barra Lateral">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Botão Nova Tarefa -->
+      <div class="sidebar-action">
+        <button id="sidebarNewTaskBtn" class="btn btn-primary btn-block">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>Nova Tarefa</span>
+          <kbd class="shortcut-pill">N</kbd>
+        </button>
+      </div>
+
+      <!-- Visualizações de Navegação -->
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Visualizações</div>
+        <ul class="nav-list" role="list">
+          <li class="nav-item">
+            <button class="nav-link active" data-view="all" id="view-all">
+              <span class="nav-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7"></rect>
+                  <rect x="14" y="3" width="7" height="7"></rect>
+                  <rect x="14" y="14" width="7" height="7"></rect>
+                  <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+              </span>
+              <span class="nav-text">Todas as Tarefas</span>
+              <span class="nav-count" id="count-all">0</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-view="today" id="view-today">
+              <span class="nav-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </span>
+              <span class="nav-text">Hoje</span>
+              <span class="nav-count" id="count-today">0</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-view="upcoming" id="view-upcoming">
+              <span class="nav-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+              </span>
+              <span class="nav-text">Próximas (7 dias)</span>
+              <span class="nav-count" id="count-upcoming">0</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-view="important" id="view-important">
+              <span class="nav-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+              </span>
+              <span class="nav-text">Favoritas</span>
+              <span class="nav-count" id="count-important">0</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-view="completed" id="view-completed">
+              <span class="nav-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                  <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+              </span>
+              <span class="nav-text">Concluídas</span>
+              <span class="nav-count" id="count-completed">0</span>
+            </button>
+          </li>
+        </ul>
+
+        <!-- Seção de Categorias -->
+        <div class="nav-section-header">
+          <span class="nav-section-label">Categorias</span>
+          <button id="addCategoryBtn" class="icon-btn-sm" title="Adicionar Categoria Personalizada" aria-label="Adicionar Categoria">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </button>
+        </div>
+        <ul class="nav-list" id="categoryList" role="list">
+          <!-- Categorias geradas dinamicamente -->
+        </ul>
+
+        <!-- Seção de Prioridades -->
+        <div class="nav-section-header">
+          <span class="nav-section-label">Prioridades</span>
+        </div>
+        <ul class="nav-list" id="priorityNavList" role="list">
+          <li class="nav-item">
+            <button class="nav-link" data-priority="urgent" id="priority-urgent">
+              <span class="priority-dot priority-urgent"></span>
+              <span class="nav-text">Urgente</span>
+              <span class="nav-count" id="count-priority-urgent">0</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-priority="high" id="priority-high">
+              <span class="priority-dot priority-high"></span>
+              <span class="nav-text">Alta</span>
+              <span class="nav-count" id="count-priority-high">0</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-priority="medium" id="priority-medium">
+              <span class="priority-dot priority-medium"></span>
+              <span class="nav-text">Média</span>
+              <span class="nav-count" id="count-priority-medium">0</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-priority="low" id="priority-low">
+              <span class="priority-dot priority-low"></span>
+              <span class="nav-text">Baixa</span>
+              <span class="nav-count" id="count-priority-low">0</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Widget Pomodoro / Foco na Barra Lateral -->
+      <div class="sidebar-focus-widget" id="sidebarFocusWidget">
+        <div class="focus-widget-top">
+          <div class="focus-title-wrap">
+            <span class="focus-pulse-dot"></span>
+            <span class="focus-title">Sessão de Foco</span>
+          </div>
+          <span class="focus-mode-label" id="focusModeLabel">Pomodoro</span>
+        </div>
+        <div class="focus-time-display" id="focusTimerDisplay">25:00</div>
+        <div class="focus-active-task" id="focusActiveTaskTitle" title="Selecione uma tarefa para focar">Nenhuma tarefa selecionada</div>
+        <div class="focus-controls">
+          <button id="focusToggleBtn" class="btn btn-sm btn-primary-light" aria-label="Iniciar Temporizador">
+            <svg id="focusPlayIcon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+            <span id="focusToggleText">Iniciar</span>
+          </button>
+          <button id="focusResetBtn" class="btn btn-sm btn-ghost" title="Reiniciar Temporizador" aria-label="Reiniciar">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 2v6h6"></path>
+              <path d="M3 13a9 9 0 1 0 3-7.7L3 8"></path>
+            </svg>
+          </button>
+          <button id="focusOpenModalBtn" class="btn btn-sm btn-ghost" title="Modo Sem Distrações" aria-label="Tela Cheia">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <polyline points="9 21 3 21 3 15"></polyline>
+              <line x1="21" y1="3" x2="14" y2="10"></line>
+              <line x1="3" y1="21" x2="10" y2="14"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Rodapé da Barra Lateral: Cartão de Progresso -->
+      <div class="sidebar-footer">
+        <div class="progress-card">
+          <div class="progress-card-info">
+            <span class="progress-label">Progresso de Hoje</span>
+            <span class="progress-percent" id="sidebarProgressPercent">0%</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="sidebarProgressBar" style="width: 0%"></div>
+          </div>
+          <div class="progress-sub" id="sidebarProgressRatio">0 de 0 tarefas concluídas</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Área Principal de Conteúdo -->
+    <main id="mainWorkspace" class="main-content">
+      
+      <!-- Cabeçalho Superior -->
+      <header class="top-header">
+        <div class="header-left">
+          <button id="openSidebarBtn" class="icon-btn mobile-only" aria-label="Abrir Menu de Navegação">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          
+          <!-- Barra de Pesquisa -->
+          <div class="search-container">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="searchInput" class="search-input" placeholder="Buscar tarefas, notas, categorias... (Pressione /)" autocomplete="off">
+            <button id="clearSearchBtn" class="search-clear-btn" aria-label="Limpar Pesquisa" style="display: none;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+            <kbd class="search-kbd">/</kbd>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <!-- Alternar Sons -->
+          <button id="soundToggleBtn" class="icon-btn" title="Alternar Efeitos Sonoros (M)" aria-label="Alternar Efeitos Sonoros">
+            <svg id="soundOnIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            </svg>
+            <svg id="soundOffIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: none;">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
+
+          <!-- Atalhos do Teclado -->
+          <button id="shortcutsModalBtn" class="icon-btn" title="Atalhos do Teclado (?)" aria-label="Atalhos do Teclado">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+          </button>
+
+          <!-- Gerenciador de Backup / Dados -->
+          <button id="backupModalBtn" class="icon-btn" title="Backup e Exportação de Dados" aria-label="Backup de Dados">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+          </button>
+
+          <!-- Alternar Tema Claro / Escuro -->
+          <button id="themeToggleBtn" class="icon-btn theme-btn" title="Alternar Tema Claro/Escuro (D)" aria-label="Alternar Tema">
+            <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Cabeçalho da Visualização Atual e Filtros -->
+      <section class="view-header-section">
+        <div class="view-title-row">
+          <div class="view-title-group">
+            <h1 id="currentViewTitle" class="view-title">Todas as Tarefas</h1>
+            <p id="currentViewSubtitle" class="view-subtitle">Gerencie todas as suas tarefas ativas e pendentes</p>
+          </div>
+          <div class="view-actions-group">
+            <!-- Pílulas de Filtro de Status -->
+            <div class="filter-pill-group" role="tablist">
+              <button class="filter-pill active" data-status="all" id="filterStatusAll">Todas</button>
+              <button class="filter-pill" data-status="active" id="filterStatusActive">Ativas</button>
+              <button class="filter-pill" data-status="completed" id="filterStatusCompleted">Concluídas</button>
+            </div>
+
+            <!-- Menu de Ordenação -->
+            <div class="dropdown-wrapper">
+              <button id="sortMenuBtn" class="btn btn-outline btn-sm dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="4" y1="6" x2="20" y2="6"></line>
+                  <line x1="4" y1="12" x2="14" y2="12"></line>
+                  <line x1="4" y1="18" x2="8" y2="18"></line>
+                </svg>
+                <span id="sortLabel">Ordenar: Recentes</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div id="sortDropdownMenu" class="dropdown-menu">
+                <button class="dropdown-item active" data-sort="createdAt-desc">Mais Recentes</button>
+                <button class="dropdown-item" data-sort="createdAt-asc">Mais Antigas</button>
+                <button class="dropdown-item" data-sort="dueDate-asc">Data de Vencimento</button>
+                <button class="dropdown-item" data-sort="priority-desc">Prioridade (Mais Alta)</button>
+                <button class="dropdown-item" data-sort="title-asc">Ordem Alfabética (A-Z)</button>
+              </div>
+            </div>
+
+            <!-- Menu de Ações Rápidas em Lote -->
+            <div class="dropdown-wrapper">
+              <button id="batchMenuBtn" class="btn btn-outline btn-sm dropdown-trigger" aria-label="Mais Ações">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="1"></circle>
+                  <circle cx="19" cy="12" r="1"></circle>
+                  <circle cx="5" cy="12" r="1"></circle>
+                </svg>
+              </button>
+              <div id="batchDropdownMenu" class="dropdown-menu">
+                <button id="markAllCompletedBtn" class="dropdown-item">Marcar Todas como Concluídas</button>
+                <button id="clearCompletedBtn" class="dropdown-item text-danger">Limpar Concluídas</button>
+                <button id="loadSampleDataBtn" class="dropdown-item">Carregar Tarefas de Exemplo</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Barra de Adição Rápida de Tarefa -->
+      <section class="task-input-section" aria-label="Adicionar Tarefa">
+        <form id="quickAddForm" class="quick-add-card">
+          <div class="quick-add-main-row">
+            <div class="quick-add-checkbox-placeholder">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="12" cy="12" r="9"></circle>
+              </svg>
+            </div>
+            <input type="text" id="quickTaskInput" class="quick-input-field" placeholder="Adicionar uma nova tarefa... (ex: 'Revisar planejamento trimestral')" required autocomplete="off">
+            <button type="submit" class="btn btn-primary quick-submit-btn" id="quickAddSubmitBtn">
+              <span>Adicionar</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Opções Rápidas (Data, Prioridade, Categoria) -->
+          <div class="quick-add-options-row">
+            <!-- Seletor de Data -->
+            <div class="option-pill-input">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <input type="date" id="quickDueDate" class="inline-date-input" title="Definir Data de Vencimento">
+            </div>
+
+            <!-- Seletor de Prioridade -->
+            <div class="option-pill-select">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+              <select id="quickPriority" class="inline-select" title="Definir Prioridade">
+                <option value="medium">Prioridade Média</option>
+                <option value="urgent">🔴 Urgente</option>
+                <option value="high">🟠 Alta</option>
+                <option value="medium">🟡 Média</option>
+                <option value="low">🟢 Baixa</option>
+              </select>
+            </div>
+
+            <!-- Seletor de Categoria -->
+            <div class="option-pill-select">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+              </svg>
+              <select id="quickCategory" class="inline-select" title="Selecionar Categoria">
+                <!-- Preenchido via JavaScript -->
+              </select>
+            </div>
+
+            <!-- Botão de Mais Detalhes -->
+            <button type="button" id="openDetailedCreateBtn" class="btn-text-option" title="Abrir Editor Completo com Notas e Subtarefas">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+              </svg>
+              <span>Mais Detalhes</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Lista de Tarefas Principal -->
+      <section class="task-list-section" aria-label="Lista de Tarefas">
+        <!-- Banner de Filtro / Busca Ativa -->
+        <div id="activeFilterBanner" class="active-filter-banner" style="display: none;">
+          <span id="activeFilterText">Filtrando resultados</span>
+          <button id="resetFilterBtn" class="btn btn-sm btn-ghost">Limpar Filtros</button>
+        </div>
+
+        <!-- Itens da Lista de Tarefas -->
+        <div id="taskList" class="task-list" role="list">
+          <!-- Renderizado via JavaScript -->
+        </div>
+
+        <!-- Estado Vazio (Sem tarefas) -->
+        <div id="emptyState" class="empty-state" style="display: none;">
+          <div class="empty-illustration">
+            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 11l3 3L22 4"></path>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+          </div>
+          <h3 id="emptyStateTitle" class="empty-title">Tudo em dia!</h3>
+          <p id="emptyStateDesc" class="empty-desc">Você não tem tarefas correspondentes nesta visualização. Aproveite o momento ou adicione uma nova tarefa acima.</p>
+          <button id="emptyStateAddBtn" class="btn btn-primary mt-3">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            Criar Tarefa
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ================= MODAIS ================= -->
+
+  <!-- Modal Detalhado de Edição / Criação de Tarefa -->
+  <div id="taskModal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="modalTitle" class="modal-heading">Editar Tarefa</h2>
+        <button id="closeTaskModalBtn" class="icon-btn-sm modal-close-btn" aria-label="Fechar janela">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <form id="taskDetailForm" class="modal-form">
+        <input type="hidden" id="modalTaskId">
+
+        <div class="form-group">
+          <label for="modalTaskTitle" class="form-label">Título da Tarefa <span class="required">*</span></label>
+          <input type="text" id="modalTaskTitle" class="form-input" placeholder="O que precisa ser feito?" required autocomplete="off">
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="modalDueDate" class="form-label">Data de Vencimento</label>
+            <input type="date" id="modalDueDate" class="form-input">
+          </div>
+          <div class="form-group">
+            <label for="modalPriority" class="form-label">Prioridade</label>
+            <select id="modalPriority" class="form-select">
+              <option value="urgent">🔴 Urgente (P1)</option>
+              <option value="high">🟠 Alta (P2)</option>
+              <option value="medium" selected>🟡 Média (P3)</option>
+              <option value="low">🟢 Baixa (P4)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="modalCategory" class="form-label">Categoria</label>
+            <select id="modalCategory" class="form-select">
+              <!-- Preenchido dinamicamente -->
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="modalStarred" class="form-label">Destaque</label>
+            <label class="toggle-switch-label">
+              <input type="checkbox" id="modalStarred" class="toggle-checkbox">
+              <span class="toggle-slider"></span>
+              <span class="toggle-text">Marcar como Favorita</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="modalNotes" class="form-label">Notas e Detalhes</label>
+          <textarea id="modalNotes" class="form-textarea" rows="3" placeholder="Adicione observações, links, especificações ou lembretes..."></textarea>
+        </div>
+
+        <!-- Seção de Subtarefas -->
+        <div class="form-group">
+          <div class="subtask-header-row">
+            <label class="form-label mb-0">Checklist & Subtarefas</label>
+            <span class="subtask-count-badge" id="modalSubtaskCount">0 itens</span>
+          </div>
+          <div class="subtask-input-row">
+            <input type="text" id="modalNewSubtaskInput" class="form-input" placeholder="Adicionar item à lista... (Pressione Enter)">
+            <button type="button" id="modalAddSubtaskBtn" class="btn btn-outline btn-sm">Adicionar</button>
+          </div>
+          <ul id="modalSubtaskList" class="subtask-builder-list" role="list">
+            <!-- Preenchido via JS -->
+          </ul>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="deleteModalTaskBtn" class="btn btn-danger-ghost mr-auto" style="display: none;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+            </svg>
+            <span>Excluir</span>
+          </button>
+          <button type="button" id="cancelTaskModalBtn" class="btn btn-outline">Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="saveTaskModalBtn">Salvar Alterações</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal de Criação de Categoria Personalizada -->
+  <div id="categoryModal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-labelledby="catModalTitle">
+    <div class="modal-dialog modal-dialog-sm">
+      <div class="modal-header">
+        <h2 id="catModalTitle" class="modal-heading">Nova Categoria</h2>
+        <button id="closeCategoryModalBtn" class="icon-btn-sm modal-close-btn" aria-label="Fechar janela">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <form id="categoryForm" class="modal-form">
+        <div class="form-group">
+          <label for="categoryNameInput" class="form-label">Nome da Categoria <span class="required">*</span></label>
+          <input type="text" id="categoryNameInput" class="form-input" placeholder="ex: Estudos, Finanças, Viagens" required maxlength="25">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Cor da Categoria</label>
+          <div class="color-picker-palette" id="colorPickerPalette">
+            <label class="color-swatch-label">
+              <input type="radio" name="catColor" value="#3b82f6" checked>
+              <span class="swatch-circle" style="background-color: #3b82f6"></span>
+            </label>
+            <label class="color-swatch-label">
+              <input type="radio" name="catColor" value="#10b981">
+              <span class="swatch-circle" style="background-color: #10b981"></span>
+            </label>
+            <label class="color-swatch-label">
+              <input type="radio" name="catColor" value="#f59e0b">
+              <span class="swatch-circle" style="background-color: #f59e0b"></span>
+            </label>
+            <label class="color-swatch-label">
+              <input type="radio" name="catColor" value="#ef4444">
+              <span class="swatch-circle" style="background-color: #ef4444"></span>
+            </label>
+            <label class="color-swatch-label">
+              <input type="radio" name="catColor" value="#8b5cf6">
+              <span class="swatch-circle" style="background-color: #8b5cf6"></span>
+            </label>
+            <label class="color-swatch-label">
+              <input type="radio" name="catColor" value="#ec4899">
+              <span class="swatch-circle" style="background-color: #ec4899"></span>
+            </label>
+            <label class="color-swatch-label">
+              <input type="radio" name="catColor" value="#06b6d4">
+              <span class="swatch-circle" style="background-color: #06b6d4"></span>
+            </label>
+            <label class="color-swatch-label">
+              <input type="radio" name="catColor" value="#64748b">
+              <span class="swatch-circle" style="background-color: #64748b"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="cancelCategoryModalBtn" class="btn btn-outline">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Criar Categoria</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Pomodoro / Modo Sem Distrações em Tela Cheia -->
+  <div id="focusModal" class="modal-backdrop focus-modal-backdrop" aria-hidden="true" role="dialog">
+    <div class="focus-modal-card">
+      <button id="closeFocusModalBtn" class="icon-btn focus-modal-close" aria-label="Sair do Modo Foco">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="focus-mode-tabs">
+        <button class="focus-tab active" data-mode="pomodoro">Pomodoro (25m)</button>
+        <button class="focus-tab" data-mode="shortBreak">Pausa Curta (5m)</button>
+        <button class="focus-tab" data-mode="longBreak">Pausa Longa (15m)</button>
+      </div>
+
+      <div class="focus-timer-large" id="modalFocusTimerDisplay">25:00</div>
+      
+      <div class="focus-target-card">
+        <div class="focus-target-label">Alvo de Foco</div>
+        <div class="focus-target-title" id="modalFocusTaskTitle">Selecione uma tarefa para focar</div>
+      </div>
+
+      <div class="focus-big-actions">
+        <button id="modalFocusToggleBtn" class="btn btn-primary btn-lg">Iniciar Sessão</button>
+        <button id="modalFocusResetBtn" class="btn btn-outline btn-lg">Reiniciar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Atalhos do Teclado -->
+  <div id="shortcutsModal" class="modal-backdrop" aria-hidden="true" role="dialog">
+    <div class="modal-dialog modal-dialog-sm">
+      <div class="modal-header">
+        <h2 class="modal-heading">Atalhos do Teclado</h2>
+        <button id="closeShortcutsModalBtn" class="icon-btn-sm modal-close-btn" aria-label="Fechar janela">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="shortcuts-table">
+        <div class="shortcut-row">
+          <span class="shortcut-desc">Criar Nova Tarefa</span>
+          <kbd class="shortcut-key">N</kbd>
+        </div>
+        <div class="shortcut-row">
+          <span class="shortcut-desc">Buscar Tarefas</span>
+          <kbd class="shortcut-key">/</kbd>
+        </div>
+        <div class="shortcut-row">
+          <span class="shortcut-desc">Alternar Tema Claro/Escuro</span>
+          <kbd class="shortcut-key">D</kbd>
+        </div>
+        <div class="shortcut-row">
+          <span class="shortcut-desc">Ver Todas as Tarefas</span>
+          <kbd class="shortcut-key">1</kbd>
+        </div>
+        <div class="shortcut-row">
+          <span class="shortcut-desc">Ver Tarefas de Hoje</span>
+          <kbd class="shortcut-key">2</kbd>
+        </div>
+        <div class="shortcut-row">
+          <span class="shortcut-desc">Ver Próximas Tarefas</span>
+          <kbd class="shortcut-key">3</kbd>
+        </div>
+        <div class="shortcut-row">
+          <span class="shortcut-desc">Ver Tarefas Favoritas</span>
+          <kbd class="shortcut-key">4</kbd>
+        </div>
+        <div class="shortcut-row">
+          <span class="shortcut-desc">Alternar Efeitos Sonoros</span>
+          <kbd class="shortcut-key">M</kbd>
+        </div>
+        <div class="shortcut-row">
+          <span class="shortcut-desc">Fechar Modais / Limpar Busca</span>
+          <kbd class="shortcut-key">Esc</kbd>
+        </div>
+        <div class="shortcut-row">
+          <span class="shortcut-desc">Abrir este Guia de Atalhos</span>
+          <kbd class="shortcut-key">?</kbd>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="gotItShortcutsBtn" class="btn btn-primary btn-block">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Backup e Gerenciamento de Dados -->
+  <div id="backupModal" class="modal-backdrop" aria-hidden="true" role="dialog">
+    <div class="modal-dialog modal-dialog-sm">
+      <div class="modal-header">
+        <h2 class="modal-heading">Gerenciamento de Dados</h2>
+        <button id="closeBackupModalBtn" class="icon-btn-sm modal-close-btn" aria-label="Fechar janela">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="backup-options-body">
+        <p class="text-muted text-sm mb-3">Todas as suas tarefas e categorias são armazenadas com segurança no armazenamento local do seu navegador. Você pode exportar ou importar seu backup em JSON a qualquer momento.</p>
+        
+        <div class="backup-action-card">
+          <div class="backup-action-info">
+            <strong>Exportar Dados</strong>
+            <span>Baixar arquivo JSON com tarefas, subtarefas e categorias</span>
+          </div>
+          <button id="exportJsonBtn" class="btn btn-outline btn-sm">Exportar JSON</button>
+        </div>
+
+        <div class="backup-action-card">
+          <div class="backup-action-info">
+            <strong>Importar Backup</strong>
+            <span>Restaurar tarefas a partir de um arquivo JSON</span>
+          </div>
+          <label class="btn btn-outline btn-sm import-label">
+            Importar JSON
+            <input type="file" id="importJsonInput" accept=".json" style="display: none;">
+          </label>
+        </div>
+
+        <div class="backup-action-card border-danger-subtle">
+          <div class="backup-action-info">
+            <strong class="text-danger">Redefinir Dados</strong>
+            <span>Apagar todas as tarefas e restaurar estado inicial</span>
+          </div>
+          <button id="resetAllDataBtn" class="btn btn-danger-ghost btn-sm">Redefinir Tudo</button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="closeBackupFooterBtn" class="btn btn-outline btn-block">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Container de Notificações Toast -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Código JavaScript da Aplicação -->
+  <script src="app.js"></script>
+</body>
+</html>
